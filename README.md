@@ -20,6 +20,34 @@ This repository points to FXpeek resources for historical exchange-rate lookup, 
 - Reconciling ecommerce orders across currencies
 - Creating repeatable API or CSV pulls for supported currency pairs
 
+## Practical Use Cases
+
+Real teams reach for invoice-date reference rates in these situations. Each walkthrough ends with the same move: look up the rate **for the actual invoice date**, not today's live quote.
+
+### 1. E-commerce seller reconciling multi-currency orders
+A Shopify / Amazon / marketplace seller records sales in USD but reports in EUR (or local currency). For each order, pull the reference rate on the **order date**, apply it to the line total, and keep the source link as an audit trail.
+
+```
+1. For each order: note the order date + the currency pair (e.g. USD→EUR).
+2. Look up the rate for that date: exchange-rate-by-date.
+3. Write rows: order_id, order_date, from, to, amount, reference_rate, converted_amount, source.
+4. Keep the FXpeek URL for every row so an auditor can re-verify.
+```
+
+### 2. Accountant reconstructing old reimbursements
+Employees traveled months ago and receipts are in a foreign currency. Rebuild the reimbursement in the reporting currency using the rate on each **receipt date**, then attach the reference source for the finance approval.
+
+### 3. Freelancer / contractor converting a foreign invoice
+You invoiced a client in USD but your accounts are in EUR. Convert using the invoice-date rate (not the payment-date rate) when your policy is invoice-date based, and store the source URL with the invoice record.
+
+### 4. Monthly reporting across supported pairs
+A finance operator needs a repeatable, documented rate for every invoice in the period. Use the **CSV/API** workflow to pull all supported pairs at once, then load them into the spreadsheet template — one source, one method, auditable every month.
+
+### 5. Platform marketplace fee and payout reconciliation
+Marketplaces settle payouts in one currency while seller dashboards show another. Match each payout batch to the settlement-date reference rate and keep the source for variance review.
+
+> **Rule of thumb:** always record *which date rule you used* (invoice date, payment date, settlement date, or month-end date). The rate must match that rule, and the source URL must be stored with the row.
+
 ## Example Spreadsheet Columns
 
 ```csv
